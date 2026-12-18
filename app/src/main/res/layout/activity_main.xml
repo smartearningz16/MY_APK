@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Master Top Bar: Password + Start/Stop All + Ext + Copy + Clr -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:background="#1E293B">
+
+            <EditText
+                android:id="@+id/etMasterPassword"
+                android:layout_width="0dp"
+                android:layout_height="34dp"
+                android:layout_weight="1"
+                android:background="#0F172A"
+                android:hint="Password (6+)"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#94A3B8"
+                android:textSize="11.5sp"
+                android:singleLine="true"
+                android:inputType="textVisiblePassword"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnStartAll"
+                android:layout_width="wrap_content"
+                android:minWidth="62dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="3dp"
+                android:text="▶ Start"
+                android:textAllCaps="false"
+                android:textSize="11sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2563EB"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp" />
+
+            <Button
+                android:id="@+id/btnExt"
+                android:layout_width="wrap_content"
+                android:minWidth="44dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="3dp"
+                android:text="Ext"
+                android:textAllCaps="false"
+                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#7C3AED"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp" />
+
+            <Button
+                android:id="@+id/btnCopyAll"
+                android:layout_width="wrap_content"
+                android:minWidth="48dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="3dp"
+                android:text="Copy(0)"
+                android:textAllCaps="false"
+                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#16A34A"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp" />
+
+            <Button
+                android:id="@+id/btnClearAll"
+                android:layout_width="36dp"
+                android:layout_height="34dp"
+                android:layout_marginStart="3dp"
+                android:text="Clr"
+                android:textAllCaps="false"
+                android:textSize="10.5sp"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#DC2626"
+                android:padding="0dp" />
+
+        </LinearLayout>
+
+        <!-- 2x2 Grid for 4 Independent Mini Tabs -->
+        <LinearLayout
+            android:id="@+id/gridRoot"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Row 1: Tab 1 & Tab 2 -->
+            <LinearLayout
+                android:id="@+id/gridRow1"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/tabSlot1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="1dp"
+                    android:background="#334155">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="22dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#1E293B"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="2dp">
+
+                        <TextView
+                            android:id="@+id/tvStatus1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="T1: Ready"
+                            android:textColor="#93C5FD"
+                            android:textSize="9.5sp"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/btnReload1"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="↻"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/btnZoom1"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="⤢"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/tabContainer1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="#FFFFFF" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabSlot2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="1dp"
+                    android:background="#334155">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="22dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#1E293B"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="2dp">
+
+                        <TextView
+                            android:id="@+id/tvStatus2"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="T2: Ready"
+                            android:textColor="#93C5FD"
+                            android:textSize="9.5sp"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/btnReload2"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="↻"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/btnZoom2"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="⤢"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/tabContainer2"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="#FFFFFF" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Row 2: Tab 3 & Tab 4 -->
+            <LinearLayout
+                android:id="@+id/gridRow2"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/tabSlot3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="1dp"
+                    android:background="#334155">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="22dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#1E293B"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="2dp">
+
+                        <TextView
+                            android:id="@+id/tvStatus3"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="T3: Ready"
+                            android:textColor="#93C5FD"
+                            android:textSize="9.5sp"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/btnReload3"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="↻"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/btnZoom3"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="⤢"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/tabContainer3"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="#FFFFFF" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabSlot4"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:padding="1dp"
+                    android:background="#334155">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="22dp"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="#1E293B"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="2dp">
+
+                        <TextView
+                            android:id="@+id/tvStatus4"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="T4: Ready"
+                            android:textColor="#93C5FD"
+                            android:textSize="9.5sp"
+                            android:singleLine="true"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/btnReload4"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="↻"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/btnZoom4"
+                            android:layout_width="22dp"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="⤢"
+                            android:textColor="#FFFFFF"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <FrameLayout
+                        android:id="@+id/tabContainer4"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:background="#FFFFFF" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/hiddenExtBgHost"
+        android:layout_width="2dp"
+        android:layout_height="2dp"
+        android:alpha="0.01"
+        android:clickable="false"
+        android:focusable="false" />
+
+</FrameLayout>
